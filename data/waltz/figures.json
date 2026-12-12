@@ -1,0 +1,644 @@
+{
+  "category": "Standard",
+  "dance": "Waltz",
+  "figures": [
+    {
+      "beats": 3,
+      "figure_id": "waltz_natural_turn_1_3",
+      "meta": {
+        "character": "swing",
+        "difficulty": "bronze",
+        "energy": "high",
+        "rotation_dir": "R"
+      },
+      "name": "ナチュラルターン（1〜3歩）",
+      "name_en": "Natural Turn (Steps 1-3)",
+      "timing": "1 2 3",
+      "transitions": [
+        {
+          "entry": {
+            "facing_dir": "DW",
+            "floor_zone": "any",
+            "next_foot": "RF",
+            "position": "Closed"
+          },
+          "exit": {
+            "facing_dir": "BLOD",
+            "floor_zone": "any",
+            "next_foot": "LF",
+            "position": "Closed"
+          },
+          "variant": "standard_wall"
+        }
+      ],
+      "turn_deg": 135
+    },
+    {
+      "beats": 3,
+      "figure_id": "waltz_natural_turn_4_6",
+      "meta": {
+        "character": "swing",
+        "difficulty": "bronze",
+        "energy": "medium",
+        "rotation_dir": "R"
+      },
+      "name": "ナチュラルターン（4〜6歩）",
+      "name_en": "Natural Turn (Steps 4-6)",
+      "timing": "1 2 3",
+      "transitions": [
+        {
+          "entry": {
+            "facing_dir": "BLOD",
+            "floor_zone": "any",
+            "next_foot": "LF",
+            "position": "Closed"
+          },
+          "exit": {
+            "facing_dir": "DC",
+            "floor_zone": "any",
+            "next_foot": "RF",
+            "position": "Closed"
+          },
+          "variant": "standard_wall"
+        }
+      ],
+      "turn_deg": 135
+    },
+    {
+      "beats": 3,
+      "figure_id": "waltz_natural_spin_turn_4_6",
+      "meta": {
+        "character": "pivot",
+        "difficulty": "bronze",
+        "energy": "high",
+        "rotation_dir": "R"
+      },
+      "name": "ナチュラル・スピンターン（4〜6歩）",
+      "name_en": "Natural Spin Turn (Steps 4-6)",
+      "timing": "1 2 3",
+      "transitions": [
+        {
+          "entry": {
+            "facing_dir": "BLOD",
+            "floor_zone": "long_wall",
+            "next_foot": "LF",
+            "position": "Closed"
+          },
+          "exit": {
+            "facing_dir": "DW_AG",
+            "floor_zone": "long_wall",
+            "next_foot": "RF",
+            "position": "Closed"
+          },
+          "variant": "along_side_of_room"
+        },
+        {
+          "entry": {
+            "facing_dir": "BLOD",
+            "floor_zone": "corner",
+            "next_foot": "LF",
+            "position": "Closed"
+          },
+          "exit": {
+            "facing_dir": "DW_AG",
+            "floor_zone": "corner",
+            "next_foot": "RF",
+            "position": "Closed"
+          },
+          "variant": "at_corner_underturned",
+          "turn_deg": 270,
+          "known_issue": "既知の課題として保留 (2026-12-03 ユーザー決定): 絶対座標の角度検算では 入口 BLOD 180 + 270 = 90 (W) となり、記録上の出口 DW_AG (135, Backing DC / New LOD) と45°ずれる。新LODへの座標変換でも45°のズレは解消しないため、270°・DW_AGのどちらが正しいかは教科書・先生の確認待ち。ルーティン探索からは除外する。"
+        }
+      ],
+      "turn_deg": 315
+    },
+    {
+      "beats": 3,
+      "figure_id": "waltz_reverse_turn_4_6",
+      "meta": {
+        "character": "swing",
+        "difficulty": "bronze",
+        "energy": "medium",
+        "rotation_dir": "L"
+      },
+      "name": "リバースターン（4〜6歩）",
+      "name_en": "Reverse Turn (Steps 4-6)",
+      "timing": "1 2 3",
+      "transitions": [
+        {
+          "entry": {
+            "facing_dir": "DW_AG",
+            "floor_zone": "any",
+            "next_foot": "RF",
+            "position": "Closed"
+          },
+          "exit": {
+            "facing_dir": "DW",
+            "floor_zone": "any",
+            "next_foot": "LF",
+            "position": "Closed"
+          },
+          "variant": "after_spin_turn"
+        },
+        {
+          "entry": {
+            "facing_dir": "BLOD",
+            "floor_zone": "any",
+            "next_foot": "RF",
+            "position": "Closed"
+          },
+          "exit": {
+            "facing_dir": "DW",
+            "floor_zone": "any",
+            "next_foot": "LF",
+            "position": "Closed"
+          },
+          "variant": "standard_from_blod",
+          "turn_deg": -135
+        }
+      ],
+      "turn_deg": -90
+    },
+    {
+      "beats": 3,
+      "figure_id": "waltz_whisk",
+      "meta": {
+        "character": "change",
+        "difficulty": "bronze",
+        "energy": "medium",
+        "rotation_dir": "none"
+      },
+      "name": "ウィスク",
+      "name_en": "Whisk",
+      "timing": "1 2 3",
+      "transitions": [
+        {
+          "entry": {
+            "facing_dir": "DW",
+            "floor_zone": "any",
+            "next_foot": "LF",
+            "position": "Closed"
+          },
+          "exit": {
+            "facing_dir": "DW",
+            "floor_zone": "any",
+            "next_foot": "RF",
+            "position": "PP"
+          },
+          "variant": "standard_dw"
+        }
+      ],
+      "turn_deg": 0
+    },
+    {
+      "beats": 3,
+      "figure_id": "waltz_chasse_from_pp",
+      "meta": {
+        "character": "linear",
+        "difficulty": "bronze",
+        "energy": "high",
+        "rotation_dir": "none"
+      },
+      "name": "シャッセ・フロム・PP",
+      "name_en": "Chasse from Promenade Position",
+      "timing": "1 2 & 3",
+      "transitions": [
+        {
+          "entry": {
+            "facing_dir": "DW",
+            "floor_zone": "any",
+            "next_foot": "RF",
+            "position": "PP"
+          },
+          "exit": {
+            "facing_dir": "DW",
+            "floor_zone": "any",
+            "next_foot": "RF",
+            "position": "Closed"
+          },
+          "variant": "standard_dw"
+        }
+      ],
+      "turn_deg": 0
+    },
+    {
+      "figure_id": "waltz_closed_change_lf",
+      "name": "クローズドチェンジ（左足前進）",
+      "name_en": "Closed Change (LF fwd)",
+      "timing": "1 2 3",
+      "beats": 3,
+      "turn_deg": 0,
+      "meta": {
+        "rotation_dir": "none",
+        "character": "change",
+        "energy": "low",
+        "difficulty": "bronze"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "DW",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "RF",
+            "position": "Closed",
+            "facing_dir": "DW",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    },
+    {
+      "figure_id": "waltz_closed_change_rf",
+      "name": "クローズドチェンジ（右足前進）",
+      "name_en": "Closed Change (RF fwd)",
+      "timing": "1 2 3",
+      "beats": 3,
+      "turn_deg": 0,
+      "meta": {
+        "rotation_dir": "none",
+        "character": "change",
+        "energy": "low",
+        "difficulty": "bronze"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "RF",
+            "position": "Closed",
+            "facing_dir": "DC",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "DC",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    },
+    {
+      "figure_id": "waltz_reverse_turn_1_3",
+      "name": "リバースターン（1〜3歩）",
+      "name_en": "Reverse Turn (Steps 1-3)",
+      "timing": "1 2 3",
+      "beats": 3,
+      "turn_deg": -135,
+      "meta": {
+        "rotation_dir": "L",
+        "character": "swing",
+        "energy": "medium",
+        "difficulty": "bronze"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "DC",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "RF",
+            "position": "Closed",
+            "facing_dir": "BLOD",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    },
+    {
+      "figure_id": "waltz_natural_hesitation_change",
+      "name": "ナチュラル・ヘジテーションチェンジ",
+      "name_en": "Natural Hesitation Change",
+      "timing": "1 2 3",
+      "beats": 3,
+      "turn_deg": 135,
+      "meta": {
+        "rotation_dir": "R",
+        "character": "hesitation",
+        "energy": "low",
+        "difficulty": "bronze"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "BLOD",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "RF",
+            "position": "Closed",
+            "facing_dir": "DC",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    },
+    {
+      "figure_id": "waltz_outside_change",
+      "name": "アウトサイドチェンジ",
+      "name_en": "Outside Change",
+      "timing": "1 2 3",
+      "beats": 3,
+      "turn_deg": -135,
+      "meta": {
+        "rotation_dir": "L",
+        "character": "linear",
+        "energy": "medium",
+        "difficulty": "bronze"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "BLOD",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "RF",
+            "position": "PP",
+            "facing_dir": "DW",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    },
+    {
+      "figure_id": "waltz_back_whisk",
+      "name": "バックウィスク",
+      "name_en": "Back Whisk",
+      "timing": "1 2 3",
+      "beats": 3,
+      "turn_deg": -135,
+      "meta": {
+        "rotation_dir": "L",
+        "character": "change",
+        "energy": "medium",
+        "difficulty": "silver"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "BLOD",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "RF",
+            "position": "PP",
+            "facing_dir": "DW",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    },
+    {
+      "figure_id": "waltz_wing",
+      "name": "ウィング",
+      "name_en": "Wing",
+      "timing": "1 2 3",
+      "beats": 3,
+      "turn_deg": -45,
+      "meta": {
+        "rotation_dir": "L",
+        "character": "picture",
+        "energy": "low",
+        "difficulty": "silver"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "RF",
+            "position": "PP",
+            "facing_dir": "DW",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "LOD",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    },
+    {
+      "figure_id": "waltz_closed_telemark",
+      "name": "クローズド・テレマーク",
+      "name_en": "Closed Telemark",
+      "timing": "1 2 3",
+      "beats": 3,
+      "turn_deg": -315,
+      "meta": {
+        "rotation_dir": "L",
+        "character": "pivot",
+        "energy": "high",
+        "difficulty": "silver"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "LOD",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "RF",
+            "position": "Closed",
+            "facing_dir": "DW",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    },
+    {
+      "figure_id": "waltz_closed_impetus",
+      "name": "クローズド・インピタス",
+      "name_en": "Closed Impetus",
+      "timing": "1 2 3",
+      "beats": 3,
+      "turn_deg": 225,
+      "meta": {
+        "rotation_dir": "R",
+        "character": "pivot",
+        "energy": "high",
+        "difficulty": "silver"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "BLOD",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "RF",
+            "position": "Closed",
+            "facing_dir": "DW",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    },
+    {
+      "figure_id": "waltz_double_reverse_spin",
+      "name": "ダブルリバーススピン",
+      "name_en": "Double Reverse Spin",
+      "timing": "1 2 3",
+      "beats": 3,
+      "turn_deg": -270,
+      "meta": {
+        "rotation_dir": "L",
+        "character": "pivot",
+        "energy": "high",
+        "difficulty": "silver"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "DW",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "RF",
+            "position": "Closed",
+            "facing_dir": "DW_AG",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    },
+    {
+      "figure_id": "waltz_turning_lock",
+      "name": "ターニングロック",
+      "name_en": "Turning Lock",
+      "timing": "1 2 & 3",
+      "beats": 3,
+      "turn_deg": -90,
+      "meta": {
+        "rotation_dir": "L",
+        "character": "linear",
+        "energy": "medium",
+        "difficulty": "silver"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "RF",
+            "position": "Closed",
+            "facing_dir": "DW_AG",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "DW",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    },
+    {
+      "figure_id": "waltz_drag_hesitation",
+      "name": "ドラッグ・ヘジテーション",
+      "name_en": "Drag Hesitation",
+      "timing": "1 2 3",
+      "beats": 3,
+      "turn_deg": 0,
+      "meta": {
+        "rotation_dir": "none",
+        "character": "hesitation",
+        "energy": "low",
+        "difficulty": "silver"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "DW",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "RF",
+            "position": "Closed",
+            "facing_dir": "DW",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    },
+    {
+      "figure_id": "waltz_progressive_chasse_to_right",
+      "name": "プログレッシブシャッセ・トゥ・ライト",
+      "name_en": "Progressive Chasse to Right",
+      "timing": "1 2 & 3",
+      "beats": 3,
+      "turn_deg": 0,
+      "meta": {
+        "rotation_dir": "none",
+        "character": "linear",
+        "energy": "medium",
+        "difficulty": "bronze"
+      },
+      "status": "draft_needs_verification",
+      "transitions": [
+        {
+          "variant": "standard",
+          "entry": {
+            "next_foot": "RF",
+            "position": "Closed",
+            "facing_dir": "DC",
+            "floor_zone": "any"
+          },
+          "exit": {
+            "next_foot": "LF",
+            "position": "Closed",
+            "facing_dir": "DC",
+            "floor_zone": "any"
+          }
+        }
+      ]
+    }
+  ],
+  "schema_version": "0.2.0-draft",
+  "time_signature": "3/4",
+  "note": "Figures added in v0.2 are draft_needs_verification: entry/exit and turn are internally consistent and graph-checked, alignments to be confirmed against technique books."
+}

@@ -1,0 +1,35 @@
+name: データの訂正・追加
+description: フィガーのデータ（入口・出口・回転量・タイミングなど）の訂正や追加を提案する
+title: "[data] "
+labels: ["data"]
+body:
+  - type: textarea
+    id: target
+    attributes:
+      label: 対象のフィガー
+      description: フィガー名とバリエーション名（例：リバースターン 4〜6歩 / after_spin_turn）
+      placeholder: フィガー名（バリエーション名）
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: どう直す（足す）のか
+      description: 変更前と変更後を具体的に書いてください
+      placeholder: 出口の facing_dir を DW_AG から W に変える、など
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 根拠
+      description: 教科書の章・ページ、先生の確認など。解説文の転載はしないでください
+      placeholder: 教科書 ○章、先生に確認済み、など
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: チェッカーの確認結果
+      description: python3 src/checker.py data/waltz/figures.json などを実行した結果（接続数の変化があれば書いてください）
+      placeholder: 厳密版 44通り → 42通り、など

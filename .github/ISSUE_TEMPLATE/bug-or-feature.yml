@@ -1,0 +1,23 @@
+name: バグ・機能の提案
+description: チェッカーやドキュメントの不具合報告、機能の提案
+title: ""
+labels: []
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 内容
+      description: 何が起きたか、どうなってほしいかを書いてください
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 再現方法（バグの場合）
+      description: 実行したコマンドと、その出力
+      placeholder: python3 src/checker.py data/waltz/figures.json
+  - type: textarea
+    id: notes
+    attributes:
+      label: 備考
+      description: 関連するドキュメントや Issue があれば書いてください
