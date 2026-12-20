@@ -8,7 +8,7 @@
    python3 src/checker.py data/waltz/figures.json
    python3 src/checker_soft.py data/waltz/figures.json
    ```
-3. 新しいフィガーは `status: draft_needs_verification` を付けてください。教科書との照合が済んだら外します。
+3. 新しいフィガーは `draft: true` を付けてください。教科書との照合が済んだら外します。
 4. PR では、変更したフィガーと、接続数（厳密版44通り／ソフト版69通り）の変化を書いてください。
 
 ## 守ってほしいこと
