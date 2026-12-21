@@ -12,38 +12,38 @@ It represents ballroom dance figures as state transitions and checks whether fig
 
 | Component | Description |
 |---|---|
-| Figure database (19 Waltz figures) | `data/waltz/figures.json`. Each figure has entry and exit states, amount of turn, and timing. |
+| Figure database (19 Waltz figures, 21 records) | `data/waltz/figures.json`. Each record holds entry and exit states in a minimal data structure. |
 | Strict connection checker | `src/checker.py`. A connection is valid when the exit state of one figure matches the entry state of the next. It also verifies the angles. |
-| Soft-constraint connection checker | `src/checker_soft.py`. A prototype in which the stepping foot is mandatory, while position and facing direction are evaluated with adjustment costs. |
+| Soft-constraint connection checker | `src/checker_soft.py`. A prototype in which the stepping foot is mandatory, while position and alignment are evaluated with adjustment costs. |
 | Routine search | The checker automatically searches for sequences of figures whose connections work. |
 
 ## How it works
 
 The entry and exit of each figure are represented by three items:
 
-| Field | Meaning | Examples |
-|---|---|---|
-| `next_foot` | The foot to step on next | `LF` / `RF` |
-| `position` | Couple position | `Closed`, `PP`, etc. |
-| `facing_dir` | Facing direction, using an eight-direction code | `DW` (45°), `BLOD` (180°), etc. |
+| Meaning | Entry | Exit | Examples |
+|---|---|---|---|
+| Foot to step on next | `in_foot` | `out_foot` | `LF` / `RF` |
+| Couple position | `in_pos` | `out_pos` | `Closed`, `PP`, etc. |
+| Body alignment, using an eight-direction code | `in_alignment` | `out_alignment` | `DW` (45°), `BLOD` (180°), etc. |
 
-Two figures can connect when the exit of the first figure and the entry of the next figure match on all three items. Angles are verified with:
+Two figures can connect when the exit of the first figure and the entry of the next figure match on all three items. For records that carry `alignment_change`, angles are also verified with:
 
 ```text
-(entry angle + amount of turn) mod 360 == exit angle
+(entry angle + alignment_change) mod 360 == exit angle
 ```
 
 ### Example: a canonical loop
 
-These five figures form a closed loop. Every connection has cost 0, and all five figures are Bronze level.
+These five figures form a closed loop. Every connection has cost 0.
 
-| Order | Figure | Timing |
-|---|---|---|
-| 1 | Natural Turn (Steps 1–3) | 1 2 3 |
-| 2 | Natural Spin Turn (Steps 4–6) | 1 2 3 |
-| 3 | Reverse Turn (Steps 4–6) | 1 2 3 |
-| 4 | Whisk | 1 2 3 |
-| 5 | Chasse from Promenade Position | 1 2 & 3 |
+| Order | Figure |
+|---|---|
+| 1 | Natural Turn (Steps 1–3) |
+| 2 | Natural Spin Turn (Steps 4–6, along side of room) |
+| 3 | Reverse Turn (Steps 4–6, after Spin Turn) |
+| 4 | Whisk |
+| 5 | Chasse from Promenade Position |
 
 The exit of figure 5 returns to the entry of figure 1, so the sequence can be repeated. See `examples/canonical-loop.json` for the sample data.
 
@@ -66,18 +66,18 @@ At present, the checkers are prototypes that run a fixed set of checks: the cano
 
 ## Data format
 
-Each figure consists of an ID, name, timing, amount of turn, `meta` fields (`character`, `energy`, and `difficulty`), and one or more entry-to-exit variations (`transitions`). Figures marked `status: draft_needs_verification` are drafts that still need verification. See `docs/data-spec.md` for details.
+Each figure or variation is one record. The core has eight fields: `id`, `name`, and the entry/exit foot, position, and alignment. Only records that need them carry optional fields (`draft`, `alignment_change`, `zone`, and `issue`). Records marked `draft: true` still need verification. See `docs/data-spec.md` and `docs/design-minimal-data-structure.md` for details.
 
 ## Current status
 
-- The database contains 19 Waltz figures: 6 verified figures forming the foundation, plus 13 draft figures added in v0.2 that still need to be checked against textbooks.
+- The database contains 19 Waltz figures in 21 records: 6 verified figures (8 records) forming the foundation, plus 13 draft figures (13 records) that still need to be checked against textbooks.
 - The strict checker finds **44 connections**. The soft-constraint checker finds **69 connections**: 42 at cost 0, 14 at cost 1, and 13 at cost 2.
-- There are **5 pairs** of figures with completely identical state transitions. They behave the same way for connection checking, but can be distinguished by their `timing` and `meta` fields.
-- Two design decisions are still open: the cost of PP → Closed (currently 2) and the facing-direction tolerance (currently ±45°). See `docs/connection-rules.md` for details.
+- There are **5 pairs** of records with completely identical entry and exit states. They behave the same way for connection checking.
+- Two design decisions are still open: the cost of PP → Closed (currently 2) and the alignment tolerance (currently ±45°). See `docs/connection-rules.md` for details.
 
 ## Known issues
 
-- **A 45° angle discrepancy in the corner variation of the Spin Turn:** Under the checker's angle rule, the exit should be W, but the data records DW_AG (135°) with the note "Backing DC (New LOD)". The data has not been changed while this awaits confirmation from a textbook or teacher, and the variation is excluded from routine generation.
+- **A 45° angle discrepancy in the corner variation of the Spin Turn:** Under the checker's angle rule, the exit should be W, but the recorded exit alignment is DW_AG (135°). The data has not been changed while this awaits confirmation from a textbook or teacher, and the variation is excluded from routine generation.
 - See `docs/known-issues.md` for details.
 
 ## Roadmap
@@ -85,7 +85,7 @@ Each figure consists of an ID, name, timing, amount of turn, `meta` fields (`cha
 - An argument-driven CLI for checking figure sequences and searching for routines (`check` / `routines`)
 - Support for other dances, such as Tango
 - Coordinate conversion for positions on the floor
-- Better routine generation using `meta` and `timing` for figure selection
+- Better routine generation using timing, character, difficulty, and similar attributes as an extension in the generation and selection layer
 
 See `docs/roadmap.md` for details.
 

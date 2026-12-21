@@ -1,5 +1,5 @@
 name: データの訂正・追加
-description: フィガーのデータ（入口・出口・回転量・タイミングなど）の訂正や追加を提案する
+description: フィガーのデータ（入口・出口・アライメントなど）の訂正や追加を提案する
 title: "[data] "
 labels: ["data"]
 body:
@@ -7,8 +7,8 @@ body:
     id: target
     attributes:
       label: 対象のフィガー
-      description: フィガー名とバリエーション名（例：リバースターン 4〜6歩 / after_spin_turn）
-      placeholder: フィガー名（バリエーション名）
+      description: フィガー名とレコードID（例：リバースターン（4〜6歩）（スピンターン後） / waltz_reverse_turn_4_6__after_spin_turn）
+      placeholder: フィガー名 / レコードID
     validations:
       required: true
   - type: textarea
@@ -16,7 +16,7 @@ body:
     attributes:
       label: どう直す（足す）のか
       description: 変更前と変更後を具体的に書いてください
-      placeholder: 出口の facing_dir を DW_AG から W に変える、など
+      placeholder: 出口の out_alignment を DW_AG から W に変える、など
     validations:
       required: true
   - type: textarea

@@ -1,46 +1,61 @@
 # データ仕様書（ワルツ・フィガーDB）
 
-元データ：`data/waltz/figures.json`（schema `0.2.0-draft`、ワルツ19種）。
-試作 `~/workspace/dance_it_prototype/waltz_figures_v02.json` と `schema_table.md` をもとに整理したものです。
+元データ：`data/waltz/figures.json`（ワルツ19種、21レコード）。
+設計の背景と未決定の論点は `docs/design-minimal-data-structure.md` を参照してください。
 
-## 1. 全体の階層
+## 1. 全体の形
 
-| 階層 | キー | 型 | 中身・役割 |
-|---|---|---|---|
-| ルート | `schema_version` | 文字列 | データ形式の版（例: `0.2.0-draft`） |
-| ルート | `dance` | 文字列 | 種目（例: `Waltz`） |
-| ルート | `category` | 文字列 | `Standard` / `Latin` |
-| ルート | `time_signature` | 文字列 | 拍子（例: `3/4`） |
-| ルート | `figures[]` | 配列 | フィガーの一覧 |
-| フィガー | `figure_id` | 文字列 | 一意のID（例: `waltz_natural_turn_1_3`） |
-| フィガー | `name` / `name_en` | 文字列 | 日本語名 / 英語名 |
-| フィガー | `timing` / `beats` | 文字列 / 数値 | タイミング（例: `1 2 3`） / 拍数 |
-| フィガー | `turn_deg` | 数値 | 回転量の既定値（右回転が＋、左回転が−） |
-| フィガー | `meta` | オブジェクト | 演出・AI生成用の属性（下表） |
-| フィガー | `status` | 文字列 | v0.2追加分のみ: `draft_needs_verification`（要検証） |
-| フィガー | `transitions[]` | 配列 | バリエーションごとの入口→出口の一覧 |
-| バリエーション | `variant` | 文字列 | バリエーション名（例: `standard_wall`） |
-| バリエーション | `turn_deg` | 数値（任意） | このバリエーションだけ回転量が違う場合に上書き |
-| バリエーション | `entry` | オブジェクト | 入口の状態 |
-| バリエーション | `exit` | オブジェクト | 出口の状態 |
-| 状態（entry/exit共通） | `next_foot` | 文字列 | 次に踏み出す足: `LF` / `RF` |
-| 状態 | `position` | 文字列 | ポジション: `Closed`, `PP`, `OP`, `Fallaway`, `Open` 等 |
-| 状態 | `facing_dir` | 文字列 | 向いている方位（8方位コード、下表） |
-| 状態 | `floor_zone` | 文字列 | フロア領域: `long_wall`, `corner`, `short_wall`, `any` |
+ルートは次の2項目です。
 
-## 2. meta の中身
+| キー | 型 | 中身・役割 |
+|---|---|---|
+| `dance` | 文字列 | 種目（現在は `waltz`） |
+| `figures[]` | 配列 | フィガーまたはバリエーションのレコード一覧 |
 
-| キー | 取りうる値 |
-|---|---|
-| `rotation_dir` | `R` / `L` / `none` |
-| `character` | `swing`, `linear`, `pivot`, `picture`, `change`, `hesitation` 等 |
-| `energy` | `low` / `medium` / `high` |
-| `difficulty` | `bronze` / `silver` / `gold` / `open` |
+1レコードは、1つのフィガーまたはそのバリエーションを表します。入れ子の遷移一覧は持たず、バリエーションも識別できる別レコードとしてフラットに並べます。
 
-## 3. facing_dir（方位コード）
+## 2. 核となる8項目
+
+すべてのレコードが次の8項目を持ちます。
+
+| キー | 型 | 中身・役割 |
+|---|---|---|
+| `id` | 文字列 | 一意のID（例: `waltz_natural_turn_1_3`） |
+| `name` | 文字列 | 表示名 |
+| `in_foot` | 文字列 | 入口で次に出す足: `LF` / `RF` |
+| `in_pos` | 文字列 | 入口のポジション: `Closed`, `PP`, `Outside`, `Fallaway` 等 |
+| `in_alignment` | 文字列 | 入口における体の向き（アライメント、8方位コード） |
+| `out_foot` | 文字列 | 出口で次に出す足: `LF` / `RF` |
+| `out_pos` | 文字列 | 出口のポジション |
+| `out_alignment` | 文字列 | 出口における体の向き（アライメント、8方位コード） |
+
+接続判定では、前のレコードの出口（`out_foot` / `out_pos` / `out_alignment`）と、次のレコードの入口（`in_foot` / `in_pos` / `in_alignment`）を比べます。
+
+## 3. 任意項目
+
+必要なレコードだけが、次の任意項目を持ちます。
+
+| キー | 型 | 件数 | 中身・役割 |
+|---|---|---:|---|
+| `draft` | 真偽値 | 13 | `true` の場合、教科書などとの照合が済んでいない要検証ドラフト |
+| `alignment_change` | 数値 | 5 | 入口から出口への体の向きの変化量（度、右回転が＋、左回転が−）。変化量の絶対値が180°を超え、入口・出口だけでは巻き数が失われるレコードに付ける |
+| `zone` | 文字列 | 2 | 配置場所が意味を持つ場合だけ付ける（例: `long_wall`, `corner`） |
+| `issue` | 数値 | 1 | 既知課題の Issue 番号 |
+
+`alignment_change` があるレコードでは、次の式で角度を検算します。
+
+```text
+(in_alignment の角度 + alignment_change) mod 360 == out_alignment の角度
+```
+
+`alignment_change` がないレコードは、向きの変化量の巻き数を保存していないため、別途検算する角度の値はありません。
+
+回転量（足の向きの変化）は、アライメントの変化量とは別の量です。将来 `amount_of_turn` として、出典で確認できたレコードだけに任意項目で足す案がありますが、現在のデータには含まれていません。
+
+## 4. アライメント（8方位コード）
 
 | コード | 角度 | 意味 |
-|---|---|---|
+|---|---:|---|
 | `LOD` | 0° | 進行方向 |
 | `DW` | 45° | 斜め壁 |
 | `W` | 90° | 壁 |
@@ -50,20 +65,18 @@
 | `C` | 270° | 中央 |
 | `DC` | 315° | 斜め中央 |
 
-角度検算式: `(entry の角度 + turn_deg) mod 360 == exit の角度`
+## 5. 例
 
-## 4. 例
+| id | 入口（足 / ポジション / アライメント） | 出口（足 / ポジション / アライメント） | alignment_change |
+|---|---|---|---:|
+| `waltz_natural_turn_1_3` | RF / Closed / DW | LF / Closed / BLOD | — |
+| `waltz_natural_spin_turn_4_6__along_side_of_room` | LF / Closed / BLOD | RF / Closed / DW_AG | +315 |
+| `waltz_reverse_turn_4_6__after_spin_turn` | RF / Closed / DW_AG | LF / Closed / DW | — |
+| `waltz_reverse_turn_4_6__standard_from_blod` | RF / Closed / BLOD | LF / Closed / DW | — |
 
-| figure_id | variant | entry (foot / pos / dir) | turn_deg | exit (foot / pos / dir) |
-|---|---|---|---:|---|
-| waltz_natural_turn_1_3 | standard_wall | RF / Closed / DW (45°) | +135 | LF / Closed / BLOD (180°) |
-| waltz_reverse_turn_4_6 | after_spin_turn | RF / Closed / DW_AG (135°) | −90 | LF / Closed / DW (45°) |
-| waltz_reverse_turn_4_6 | standard_from_blod | RF / Closed / BLOD (180°) | −135（上書き） | LF / Closed / DW (45°) |
+## 6. 現状の内訳
 
-接続判定: 前の行の exit と次の行の entry が `next_foot` / `position` / `facing_dir` すべて一致すれば接続可能。
-
-## 5. 現状の内訳（v0.2）
-
-- 19種のうち、検証済みの土台が6種、要検証ドラフト（`draft_needs_verification`）が13種。
-- ドラフト分は、入口・出口と回転量は内部で整合し、グラフ検査も通っているが、教科書との照合は未了。
-- 状態遷移が完全に重なるフィガーが5組ある。接続上は同じ扱いになるが、`timing` / `meta` では区別がつく。
+- ワルツ19種、21レコード。バリエーションを持つフィガーは、識別できる別レコードとして分かれています。
+- 検証済みの土台は6種8レコード、要検証ドラフトは13種13レコード（`draft: true`）です。
+- ドラフト分は、入口・出口が内部で整合し、グラフ検査も通っていますが、教科書との照合は未了です。
+- 入口・出口の状態が完全に重なるレコードの組が5組あります。接続上は同じ扱いになります。タイミングや性格・難易度などの属性は現在の核には含まれておらず、必要になった場合は生成・選択の層の拡張として扱います。
